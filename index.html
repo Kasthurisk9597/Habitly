@@ -5,62 +5,44 @@
         <title>Habitly [Kasthuri]</title>
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <link rel="stylesheet" href="style.css">
+        <script src="sample.js" defer></script>
     </head>
     <body>
         <header>
             <h1>HABITLY</h1>
             <img src="images/clock.png">
-            <p>Friday, 6 November</p>
+            <div>
+                <h4 id="quote">Loading...</h4>
+            </div>
+            <p id="date"></p>
         </header>
         <summary>
             <div class="stat_div">
                 <div class="stat">
-                    <h3>3/5</h3>
+                    <h3 id="doneToday">0/0</h3>
                     <p>Done today</p>
                 </div>    
                 <div class="stat">
-                    <h3>12 days</h3>
+                    <h3 id="bestStreak">0 days</h3>
                     <p>Best streak</p>
                 </div>    
                 <div class="stat">
-                    <h3>78%</h3>
+                    <h3 id="weekPercent">0%</h3>
                     <p>This week</p>
                 </div>                
             </div>
         </summary>
         <section>
-            <div class="habitcard_div">
-                <div class="habit_card">
-                    <img src="images/man.png">
-                    <h2>Walking</h2>
-                    <p>7 days streak</p>
-                    <button>Complete</button>
+            <div class="addhabit">
+                <div class="add-row">
+                    <input type="text" id="habitInput" placeholder="Enter your habit">
+                    <button id="addBtn">Add</button>
                 </div>
-                <div class="habit_card">
-                    <img src="images/meditation.png">
-                    <h2>Meditate</h2>
-                    <p>7 days streak</p>
-                    <button>Complete</button>
-                </div>
-                <div class="habit_card">
-                    <img src="images/weightlifter.png">
-                    <h2>Fitness</h2>
-                    <p>5 days streak</p>
-                    <button>Complete</button>
-                </div>
-                <div class="habit_card">
-                    <img src="images/stack-of-books.png">
-                    <h2>Reading</h2>
-                    <p>6 days streak</p>
-                    <button>Complete</button>
-                </div>
-                <div class="habit_card">
-                    <img src="images/cycling.png">
-                    <h2>Cycling</h2>
-                    <p>7 days streak</p>
-                    <button>Complete</button>
-                </div>
+                <div class="image_row" id="imageRow"></div>
+                <p id="formError" class="error"></p>
             </div>
+            <div id="habitcard_div" class="habitcard"></div>
+            <p id="emptyState" class="addhere" style="display:none;">Add your Habits here</p>
         </section>
         <footer>
             <p>Built with the CodeGen Frontend Internship | codgen.in</p>

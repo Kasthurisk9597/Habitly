@@ -9,7 +9,7 @@ const addquote = [
 async function getquote(){
     const quotes = document.getElementById('quote');
     try{
-        const value = await fetch('http://dummyjson.com/quotes/random');
+        const value = await fetch('https://dummyjson.com/quotes/random');
         if (!value.ok) throw new Error ("Failed");
             const data = await value.json();
             quotes.textContent = `"${data.quote}"`;         
@@ -34,6 +34,7 @@ function preday(value){
 }
 
 let habits = [];
+
 try{
     const gethabit = localStorage.getItem('habitly');
     if (gethabit) habits = JSON.parse(gethabit);
@@ -41,6 +42,8 @@ try{
 catch(e){
     habits = [];
 }
+
+habits = habits.map(h => ({ ...h, streak: h.streak || [] }));
 
 if (habits.length === 0){
     habits = [
@@ -85,7 +88,15 @@ function renderhabit(){
 
     document.getElementById('emptyState').style.display = habits.length === 0 ? 'block' : 'none';
 
-    habits.forEach(hab => {
+    let filtered = habits;
+    if (currentFilter === 'done') {
+        filtered = habits.filter(h => h.streak.includes(thisday));
+    } else if (currentFilter === 'pending') {
+        filtered = habits.filter(h => !h.streak.includes(thisday));
+    }
+
+    
+    filtered.forEach(hab => {
         const Done = hab.streak.includes(thisday);
         const streak = calstreak(hab.streak);
         const cards = document.createElement('div');
@@ -101,8 +112,40 @@ function renderhabit(){
         
     });
     updatestats();
+    renderchart();
+}    
+
+let currentFilter = 'all';
+
+document.querySelectorAll('.filter_btn').forEach(btn => {
+    btn.onclick = () => {
+        document.querySelectorAll('.filter_btn').forEach(x => x.classList.remove('selected'));
+        btn.classList.add('selected');
+        currentFilter = btn.dataset.filter;
+        renderhabit();
+    };
+});
+
+function renderchart(){
+    const chart = document.getElementById('chart');
+    chart.innerHTML = "";
+
+    for (let i = 6; i >= 0; i--){
+        const day = preday(-i);
+        const done = habits.filter(h => h.streak.includes(day)).length;
+        const percent = habits.length === 0 ? 0 : Math.round((done / habits.length) * 100);
+        const label = new Date(day + 'T00:00:00').toLocaleDateString('en-US', { weekday: 'short' });
+
+        const wrap = document.createElement('div');
+        wrap.className = 'bar-wrap';
+        wrap.innerHTML = `
+            <span>${percent}%</span>
+            <div class="bar" style="height: ${percent}%"></div>
+            <span>${label}</span>
+        `;
+        chart.appendChild(wrap);
+    }
 }
-renderhabit();    
 
 
 //complete Button
@@ -128,22 +171,6 @@ function delete_habit(id){
     }
 }
 
-//Add habits
-function addHabit() {
-    const input = document.getElementById('habitInput');
-    const err = document.getElementById('formError');
-    const name = input.value.trim();
-
-    if (name === "") { err.textContent = "Please enter a habit name."; return; }
-    if (habits.some(h => h.name.toLowerCase() === name.toLowerCase())) {
-        err.textContent = "This habit already exists!"; return;
-    }
-    err.textContent = "";
-    habits.push({ id: Date.now(), name: name, emoji: selectedEmoji, completedDates: [] });
-    input.value = "";
-    savehabits();
-    renderhabit();
-}
 
 const imagearray = [
     "images/diet.png",
@@ -214,3 +241,4 @@ function updatestats(){
     document.getElementById('weekPercent').textContent = total === 0 ? "0%" : Math.round((doneWeek / total) * 100) + "%";
 }
 
+renderhabit();

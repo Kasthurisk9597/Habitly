@@ -89,6 +89,7 @@ header>p{
     margin: 50px 50px;
     color: var(--navycolor);
     background-color: var(--bgcolor);
+    margin-bottom: 50px;
 }
 
 .stat:hover{
@@ -104,8 +105,14 @@ header>p{
     font-family: interfontmedium;
 }
 
+.addhabit{
+    display: inline-block;
+    width: 600px;
+    margin-left: 350px;
+}
+
 .image_row{
-    margin-left: 30%;
+    margin-left: 10%;
 }
 
 .emoji-btn{
@@ -119,7 +126,7 @@ header>p{
 }
 
 .add-row{
-    margin-left: 30%;
+    margin-left: 10%;
 }
 
 .add-row>input{
@@ -152,6 +159,75 @@ header>p{
     margin-top: 60px;
 }
 
+.chart_div{
+    display: inline-block;
+    margin-top: 0px;
+    margin-left: 125px;
+    margin-bottom: 25px;
+    color: var(--navycolor);
+    font-family: interfont;
+    font-size: 10px;
+    padding: 20px 20px;
+}
+
+#chart{
+    display: flex;
+    align-items: flex-end;
+    gap: 5px;
+    height: 100px;
+}
+
+.bar-wrap{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    height: 100%;
+}
+
+.bar{
+    width: 20px;
+    background-color: var(--tealcolor);
+    border: solid;
+    border-width: 1px;
+    border-radius: 3px;
+    min-height: 2px;
+}
+
+.filters{
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    margin-left: 350px;
+    margin-bottom: 0px;
+}
+
+.filter_btn{
+    color: var(--navycolor);
+    background-color: var(--bgcolor);
+    width: 200px;
+    height: 25px;
+    border: solid;
+    border-width: 2px;
+    border-radius: 10px;
+    border-bottom-color: var(--tealcolor);
+    border-bottom-left-radius: 0px;
+    border-bottom-right-radius: 0px;
+    font-family: interfont;
+}
+
+.filter_btn.selected{
+    background: var(--tealcolor);
+    color: var(--bgcolor); 
+    width: 200px;
+    height: 25px;
+    font-family: interfont;
+    border-bottom-left-radius: 0px;
+    border-bottom-right-radius: 0px;
+    border-color: var(--navycolor);
+    border-bottom-color: var(--tealcolor);
+}
+
 .habitcard{
     background-color: var(--tealcolor);
     display: flex;
@@ -176,6 +252,8 @@ header>p{
 .habit_card:hover{
     box-shadow: 3px -3px 4px yellow;
 }
+
+
 
 .habit_image{
     width: 40px;
